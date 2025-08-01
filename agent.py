@@ -77,13 +77,12 @@ class KaliAgent:
     采用任务队列模式管理并发命令执行
     """
 
-    def __init__(self, encoding: Optional[str] = None, max_output_size: Optional[int] = None):
+    def __init__(self, encoding: Optional[str] = None):
         """
         初始化KaliAgent实例
 
         Args:
             encoding: 命令输出解码编码 (默认使用系统标准输出编码)
-            max_output_size: 输出内容大小限制(字节), None表示无限制
         """
         # 任务存储字典: task_id -> CommandTask
         self._tasks: Dict[str, CommandTask] = {}
@@ -91,8 +90,6 @@ class KaliAgent:
         self._running_tasks: Dict[str, asyncio.Task] = {}
         # 输出解码编码
         self.encoding: str = encoding or sys.stdout.encoding or 'utf-8'
-        # 输出大小限制
-        self.max_output_size: Optional[int] = max_output_size
 
     async def execute(self, command: str, timeout: Optional[float] = None) -> str:
         """
